@@ -101,7 +101,10 @@ void run_pw_backend_child(void) {
 		pw_buf = NULL;
 
 		bool success = pam_status == PAM_SUCCESS;
-		if (!success) {
+		if (success) {
+			pam_open_session(auth_handle, 0);
+			pam_close_session(auth_handle, 0);
+		} else {
 			swaylock_log(LOG_ERROR, "pam_authenticate failed: %s",
 				get_pam_auth_error(pam_status));
 		}

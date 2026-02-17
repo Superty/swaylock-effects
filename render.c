@@ -155,7 +155,11 @@ void render_frame(struct swaylock_surface *surface) {
 
 	// Center the indicator unless overridden by the user
 	if (state->args.override_indicator_x_position) {
-		subsurf_xpos = state->args.indicator_x_position -
+		int x_pos = state->args.indicator_x_position;
+		if (state->args.indicator_x_is_percent) {
+			x_pos = surface->width * x_pos / 100;
+		}
+		subsurf_xpos = x_pos -
 			buffer_width / (2 * surface->scale) + 2 / surface->scale;
 	} else {
 		subsurf_xpos = surface->width / 2 -
@@ -163,7 +167,11 @@ void render_frame(struct swaylock_surface *surface) {
 	}
 
 	if (state->args.override_indicator_y_position) {
-		subsurf_ypos = state->args.indicator_y_position -
+		int y_pos = state->args.indicator_y_position;
+		if (state->args.indicator_y_is_percent) {
+			y_pos = surface->height * y_pos / 100;
+		}
+		subsurf_ypos = y_pos -
 			(state->args.radius + state->args.thickness);
 	} else {
 		subsurf_ypos = surface->height / 2 -

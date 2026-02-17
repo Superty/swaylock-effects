@@ -1371,12 +1371,16 @@ static int parse_options(int argc, char **argv, struct swaylock_state *state,
 			if (state) {
 				state->args.override_indicator_x_position = true;
 				state->args.indicator_x_position = atoi(optarg);
+				state->args.indicator_x_is_percent =
+					strchr(optarg, '%') != NULL;
 			}
 			break;
 		case LO_IND_Y_POSITION:
 			if (state) {
 				state->args.override_indicator_y_position = true;
 				state->args.indicator_y_position = atoi(optarg);
+				state->args.indicator_y_is_percent =
+					strchr(optarg, '%') != NULL;
 			}
 			break;
 		case LO_IND_IMAGE:
@@ -1829,6 +1833,8 @@ int main(int argc, char **argv) {
 		.indicator_y_position = 0,
 		.override_indicator_x_position = false,
 		.override_indicator_y_position = false,
+		.indicator_x_is_percent = false,
+		.indicator_y_is_percent = false,
 		.ignore_empty = false,
 		.show_indicator = true,
 		.show_caps_lock_indicator = false,

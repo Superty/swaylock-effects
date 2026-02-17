@@ -57,6 +57,8 @@ struct swaylock_args {
 	uint32_t indicator_y_position;
 	bool override_indicator_x_position;
 	bool override_indicator_y_position;
+	bool indicator_x_is_percent;
+	bool indicator_y_is_percent;
 	bool ignore_empty;
 	bool show_indicator;
 	bool show_caps_lock_text;
